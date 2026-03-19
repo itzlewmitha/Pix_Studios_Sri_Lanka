@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Hogwarts Error | Pix Studios</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: #0a0c0f;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+            color: #f0e6d6;
+        }
+
+        /* Magical Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(116, 0, 1, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(14, 26, 64, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 40% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+            z-index: -2;
+        }
+
+        /* Floating Stars */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background: #d4af37;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+            box-shadow: 0 0 15px #d4af37;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Floating Candles */
+        .candle {
+            position: fixed;
+            bottom: 20px;
+            width: 20px;
+            height: 60px;
+            background: linear-gradient(to top, #8b4513, #d2691e);
+            border-radius: 5px 5px 0 0;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .candle::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 5px;
+            width: 10px;
+            height: 20px;
+            background: linear-gradient(to top, #ffd700, #ffa500);
+            border-radius: 5px 5px 0 0;
+            animation: flicker 0.5s infinite alternate;
+        }
+
+        .candle::after {
+            content: '';
+            position: absolute;
+            top: -25px;
+            left: 2px;
+            width: 16px;
+            height: 16px;
+            background: radial-gradient(circle, #ffaa00, transparent 70%);
+            border-radius: 50%;
+            filter: blur(3px);
+            animation: glow 1s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { height: 18px; opacity: 0.8; }
+            100% { height: 22px; opacity: 1; }
+        }
+
+        @keyframes glow {
+            0% { opacity: 0.5; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .candle.left {
+            left: 50px;
+        }
+
+        .candle.right {
+            right: 50px;
+        }
+
+        /* Main Container */
+        .hogwarts-error {
+            max-width: 900px;
+            width: 90%;
+            margin: 20px;
+            padding: 40px;
+            background: rgba(20, 20, 30, 0.7);
+            backdrop-filter: blur(15px);
+            border: 3px solid #d4af37;
+            border-radius: 30px;
+            box-shadow: 
+                0 0 50px rgba(116, 0, 1, 0.3),
+                0 0 100px rgba(212, 175, 55, 0.2),
+                inset 0 0 30px rgba(212, 175, 55, 0.1);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Magical Border Animation */
+        .hogwarts-error::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                #740001, #d4af37, #0e1a40, 
+                #740001, #d4af37, #0e1a40);
+            background-size: 400% 400%;
+            border-radius: 32px;
+            z-index: -1;
+            animation: gradientShift 10s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Hogwarts Crest */
+        .crest {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, #740001, #0e1a40);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid #d4af37;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+            position: relative;
+            animation: crestFloat 6s infinite ease-in-out;
+        }
+
+        @keyframes crestFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-10px) rotate(5deg); }
+            66% { transform: translateY(10px) rotate(-5deg); }
+        }
+
+        .crest::before {
+            content: '404';
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #d4af37;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .crest::after {
+            content: '';
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border: 2px dashed #d4af37;
+            border-radius: 50%;
+            animation: spin 20s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Error Title */
+        .error-title {
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 20px;
+            text-shadow: 
+                0 0 20px #d4af37,
+                2px 2px 4px #740001;
+            letter-spacing: 4px;
+        }
+
+        .error-subtitle {
+            font-size: 1.5rem;
+            color: #f0e6d6;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        /* Magical Quote */
+        .magical-quote {
+            background: rgba(116, 0, 1, 0.3);
+            border-left: 5px solid #d4af37;
+            border-right: 5px solid #d4af37;
+            padding: 20px;
+            margin: 30px 0;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            position: relative;
+            border-radius: 10px;
+            box-shadow: inset 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .magical-quote i {
+            color: #d4af37;
+            margin: 0 10px;
+            font-size: 1.5rem;
+        }
+
+        .quote-text {
+            font-style: italic;
+            color: #f0e6d6;
+        }
+
+        .quote-author {
+            margin-top: 15px;
+            color: #d4af37;
+            font-size: 1rem;
+            letter-spacing: 2px;
+        }
+
+        /* House Banners */
+        .houses {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .house {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 0 15px currentColor;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .house:hover {
+            transform: scale(1.2) rotate(15deg);
+            box-shadow: 0 0 30px currentColor;
+        }
+
+        .gryffindor { background: #740001; color: #d4af37; }
+        .slytherin { background: #2c5530; color: #aaaaaa; }
+        .ravenclaw { background: #0e1a40; color: #cdb38c; }
+        .hufflepuff { background: #eedd82; color: #000000; }
+
+        /* Magical Door */
+        .door-container {
+            position: relative;
+            width: 200px;
+            height: 250px;
+            margin: 40px auto;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+        .door {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #8b4513, #5d3a1a);
+            border: 8px solid #d4af37;
+            border-radius: 20px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .door:hover {
+            transform: rotateY(30deg);
+        }
+
+        .door::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 20px;
+            width: 20px;
+            height: 20px;
+            background: #d4af37;
+            border-radius: 50%;
+            transform: translateY(-50%);
+        }
+
+        .door::after {
+            content: '✦';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            color: #d4af37;
+        }
+
+        .door-knocker {
+            position: absolute;
+            top: 50%;
+            right: 30px;
+            width: 40px;
+            height: 40px;
+            background: #d4af37;
+            border-radius: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #8b4513;
+            cursor: pointer;
+            transition: all 0.3s;
+            animation: knock 2s infinite;
+        }
+
+        @keyframes knock {
+            0%, 100% { transform: translateY(-50%) scale(1); }
+            50% { transform: translateY(-50%) scale(1.1); }
+        }
+
+        .door-knocker:hover {
+            animation: none;
+            transform: translateY(-50%) scale(1.2);
+            box-shadow: 0 0 30px #d4af37;
+        }
+
+        /* Navigation Buttons */
+        .navigation {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-button {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #740001, #0e1a40);
+            color: #f0e6d6;
+            text-decoration: none;
+            border: 2px solid #d4af37;
+            border-radius: 10px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            min-width: 180px;
+        }
+
+        .nav-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .nav-button:hover::before {
+            left: 100%;
+        }
+
+        /* Floating Snitch */
+        .snitch {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            animation: snitchFly 10s infinite linear;
+        }
+
+        @keyframes snitchFly {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(30px, 30px) rotate(90deg); }
+            50% { transform: translate(60px, 0) rotate(180deg); }
+            75% { transform: translate(30px, -30px) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        .snitch i {
+            font-size: 3rem;
+            color: #d4af37;
+            filter: drop-shadow(0 0 10px #d4af37);
+        }
+
+        /* Spell Effect */
+        .spell-effect {
+            position: fixed;
+            pointer-events: none;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #d4af37, transparent);
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 9999;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hogwarts-error {
+                padding: 30px 20px;
+            }
+
+            .error-title {
+                font-size: 2rem;
+            }
+
+            .error-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .crest {
+                width: 100px;
+                height: 100px;
+            }
+
+            .crest::before {
+                font-size: 2rem;
+            }
+
+            .magical-quote {
+                font-size: 1rem;
+                padding: 15px;
+            }
+
+            .nav-button {
+                padding: 12px 25px;
+                min-width: 150px;
+            }
+
+            .candle {
+                display: none;
+            }
+
+            .snitch {
+                width: 40px;
+                height: 40px;
+            }
+
+            .snitch i {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .error-title {
+                font-size: 1.5rem;
+            }
+
+            .error-subtitle {
+                font-size: 1rem;
+            }
+
+            .houses {
+                gap: 10px;
+            }
+
+            .house {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+
+            .door-container {
+                width: 160px;
+                height: 200px;
+            }
+        }
+
+        /* Loading Wand */
+        .wand {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 100px;
+            height: 10px;
+            background: linear-gradient(to right, #8b4513, #d2691e);
+            border-radius: 5px;
+            transform: rotate(-20deg);
+            animation: wandWave 3s infinite;
+        }
+
+        @keyframes wandWave {
+            0%, 100% { transform: rotate(-20deg) translateY(0); }
+            50% { transform: rotate(-15deg) translateY(-10px); }
+        }
+
+        .wand::before {
+            content: '';
+            position: absolute;
+            right: -5px;
+            top: -5px;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #ffd700, #ffa500);
+            border-radius: 50%;
+            box-shadow: 0 0 20px #ffd700;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Stars -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Floating Candles -->
+    <div class="candle left"></div>
+    <div class="candle right"></div>
+
+    <!-- Floating Snitch -->
+    <div class="snitch">
+        <i class="fas fa-wing"></i>
+    </div>
+
+    <!-- Magical Wand -->
+    <div class="wand"></div>
+
+    <!-- Main Error Container -->
+    <div class="hogwarts-error">
+        <!-- Hogwarts Crest -->
+        <div class="crest"></div>
+
+        <!-- Error Title -->
+        <h1 class="error-title">MISPLACED BY MAGIC</h1>
+        <h2 class="error-subtitle">The Chamber of Lost Pages</h2>
+
+        <!-- Magical Quote -->
+        <div class="magical-quote">
+            <i class="fas fa-quote-left"></i>
+            <span class="quote-text">"It does not do to dwell on 404s and forget to live."</span>
+            <i class="fas fa-quote-right"></i>
+            <div class="quote-author">— Albus Dumbledore (probably)</div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="navigation">
+            <a href="/" class="nav-button">
+                <i class="fas fa-home"></i> Common Room
+            </a>
+        </div>
+
+        <!-- Additional Spells -->
+        <div style="color: #d4af37; margin-top: 20px; font-size: 0.9rem;">
+            <i class="fas fa-bolt"></i> Expecto Patronum! <i class="fas fa-bolt"></i>
+        </div>
+    </div>
+
+    <script>
+        // Create floating stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Create magical spell effect
+        function createSpell(house) {
+            const colors = {
+                gryffindor: '#740001',
+                slytherin: '#2c5530',
+                ravenclaw: '#0e1a40',
+                hufflepuff: '#eedd82'
+            };
+
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const spell = document.createElement('div');
+                    spell.className = 'spell-effect';
+                    spell.style.left = Math.random() * 100 + '%';
+                    spell.style.top = Math.random() * 100 + '%';
+                    spell.style.background = `radial-gradient(circle, ${colors[house]}, transparent)`;
+                    spell.style.width = Math.random() * 50 + 20 + 'px';
+                    spell.style.height = spell.style.width;
+                    spell.style.opacity = '1';
+                    spell.style.transition = 'all 1s';
+                    document.body.appendChild(spell);
+                    
+                    setTimeout(() => {
+                        spell.style.transform = 'scale(2)';
+                        spell.style.opacity = '0';
+                        setTimeout(() => spell.remove(), 1000);
+                    }, 100);
+                }, i * 100);
+            }
+        }
+
+        // Go home function with magic
+        function goHome() {
+            // Create magical portal effect
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const portal = document.createElement('div');
+                    portal.style.position = 'fixed';
+                    portal.style.left = '50%';
+                    portal.style.top = '50%';
+                    portal.style.width = '10px';
+                    portal.style.height = '10px';
+                    portal.style.background = 'radial-gradient(circle, #d4af37, #740001)';
+                    portal.style.borderRadius = '50%';
+                    portal.style.transform = 'translate(-50%, -50%)';
+                    portal.style.transition = 'all 1s';
+                    portal.style.zIndex = '10000';
+                    document.body.appendChild(portal);
+                    
+                    setTimeout(() => {
+                        portal.style.transform = 'scale(50)';
+                        portal.style.opacity = '0';
+                        setTimeout(() => {
+                            portal.remove();
+                            window.location.href = '/';
+                        }, 500);
+                    }, 100);
+                }, i * 50);
+            }
+        }
+
+        // Mouse movement magic
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.95) {
+                const spark = document.createElement('div');
+                spark.className = 'spell-effect';
+                spark.style.left = e.pageX + 'px';
+                spark.style.top = e.pageY + 'px';
+                spark.style.background = 'radial-gradient(circle, #d4af37, transparent)';
+                spark.style.width = '20px';
+                spark.style.height = '20px';
+                spark.style.opacity = '0.5';
+                document.body.appendChild(spark);
+                
+                setTimeout(() => {
+                    spark.style.opacity = '0';
+                    setTimeout(() => spark.remove(), 500);
+                }, 500);
+            }
+        });
+
+        // Initialize
+        createStars();
+
+        // Knock on door effect
+        document.querySelector('.door-knocker').addEventListener('click', (e) => {
+            e.stopPropagation();
+            createSpell('gryffindor');
+            
+            // Play knock sound (if you want to add audio later)
+            const knock = new Audio();
+            knock.src = 'data:audio/wav;base64,//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'; // Silent audio
+        });
+
+        // Prevent default link behavior on house clicks
+        document.querySelectorAll('.house').forEach(house => {
+            house.addEventListener('click', (e) => e.preventDefault());
+        });
+    </script>
+</body>
+</html>
